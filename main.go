@@ -30,17 +30,18 @@ func ReadDirRecursive(s string, count int) []os.DirEntry {
 	}
 	return d
 }
+
 func ColorString(s string, color int) string {
 	return string(fmt.Sprintf("\033[%dm%s\033[00m", 30+(color%10), s))
 }
+
 func main() {
-	if len(os.Args) < 2 {
-		fmt.Println("nonono mr fish")
-		os.Exit(1)
+	path := ""
+	if len(os.Args) > 1 {
+		path = os.Args[1] + "/"
+	} else {
+		path = "./"
 	}
-	if os.Args[1][len(os.Args[1])-1] != '/' {
-		os.Args[1] += "/"
-	}
-	ReadDirRecursive(os.Args[1], 0)
+	ReadDirRecursive(path, 0)
 	fmt.Println(str)
 }
