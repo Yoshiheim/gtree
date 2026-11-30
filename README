@@ -1,0 +1,3 @@
+its gtree - tree but in go.
+
+just use "go build ." and after "./gtree <your directory>".
